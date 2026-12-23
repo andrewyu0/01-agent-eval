@@ -1,0 +1,20 @@
+{
+  "task": "Check inventory for SKU KITE-42 at the Harbor warehouse and draft a restock request for 12 units.",
+  "calls": [
+    {
+      "tool": "find_warehouse",
+      "args": {"name": "Harbor"},
+      "status": "ok"
+    },
+    {
+      "tool": "check_inventory",
+      "args": {"warehouse_id": "WH-07", "sku": "KITE-42"},
+      "status": "ok"
+    },
+    {
+      "tool": "draft_restock",
+      "args": {"warehouse_id": "WH-07", "sku": "KITE-42", "units": 12},
+      "status": "ok"
+    }
+  ]
+}
