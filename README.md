@@ -2,6 +2,8 @@
 
 Compare two recorded agent runs and see which tool calls changed. This CLI checks the order of calls, their arguments, and whether they succeeded. It runs offline with the Python standard library.
 
+**[Try the interactive restock demo](https://andrewyu.co/01-agent-eval/)** · Remove the failed inventory check or restore the quantity from 21 to 12. Either change alone still fails. Apply both to match the baseline, then open **CLI output** to see the report.
+
 ## Try it
 
 From the repository root, run with Python 3.10 or newer.
@@ -47,4 +49,10 @@ This is a strict regression check. It doesn't judge final answers or decide whet
 | `1` | Tool use differs |
 | `2` | Invalid input, unreadable file, or mismatched tasks |
 
-Run the tests with `python3 -m unittest discover -s tests -v`.
+## Browser demo and tests
+
+Open [docs/index.html](docs/index.html) locally in a browser, even offline. The JavaScript demo handles the two bundled restock traces. Edits stay in memory. Use the Python CLI for other tasks and traces.
+
+Run `python3 -m unittest discover -s tests -v`. With Node.js installed, the suite also checks the bundled fixtures and compares all four correction states with Python's `agent_eval.compare`. Without Node.js, the browser parity test is skipped.
+
+If the examples change, run `python3 scripts/sync_fixtures.py` to regenerate [docs/fixtures.js](docs/fixtures.js), then rerun the tests. GitHub Pages serves [docs/](docs/) directly from `main`.
